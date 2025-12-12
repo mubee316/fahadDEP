@@ -1,0 +1,939 @@
+/* =============================================
+   PLASTIC PAY PRESENTATION - STYLES
+   Goal 14: Life Below Water
+   
+   Table of Contents:
+   1. CSS Custom Properties (Variables)
+   2. CSS Reset & Base Styles
+   3. Accessibility
+   4. Presentation Container
+   5. Slide Base Styles
+   6. Typography
+   7. Emoji Row
+   8. Lists
+   9. Team List
+   10. Quote
+   11. Special Titles
+   12. Slide Backgrounds
+   13. Navigation
+   14. Split Content Layout
+   15. Video Slide
+   16. Decorative Elements
+   17. Responsive - Tablets (768px)
+   18. Responsive - Mobile (480px)
+   19. Responsive - Small Mobile (360px)
+   20. Responsive - Landscape Mode
+   21. Print Styles
+   22. Reduced Motion
+   ============================================= */
+
+/* =============================================
+   1. CSS CUSTOM PROPERTIES (VARIABLES)
+   ============================================= */
+:root {
+    /* Colors - Ocean Theme */
+    --color-primary: #0077b6;
+    --color-secondary: #00b4d8;
+    --color-accent: #90e0ef;
+    --color-dark: #0a1628;
+    --color-dark-alt: #0d3b66;
+    --color-text: #ffffff;
+    --color-text-muted: rgba(255, 255, 255, 0.8);
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+    --gradient-dark: linear-gradient(135deg, var(--color-dark) 0%, var(--color-dark-alt) 100%);
+    
+    /* Typography */
+    --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+    
+    /* Border Radius */
+    --radius-sm: 10px;
+    --radius-md: 15px;
+    --radius-lg: 20px;
+    --radius-full: 50px;
+    
+    /* Shadows */
+    --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 60px rgba(0, 180, 216, 0.3);
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Z-index layers */
+    --z-content: 1;
+    --z-navigation: 100;
+    --z-overlay: 200;
+}
+
+/* =============================================
+   2. CSS RESET & BASE STYLES
+   ============================================= */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--color-dark);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-x: auto;
+    overflow-y: hidden;
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =============================================
+   3. ACCESSIBILITY
+   ============================================= */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--color-primary);
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+    z-index: var(--z-overlay);
+    transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: var(--spacing-sm);
+}
+
+/* Focus styles */
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* =============================================
+   4. PRESENTATION CONTAINER
+   ============================================= */
+.presentation {
+    display: flex;
+    width: fit-content;
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.presentation::-webkit-scrollbar {
+    display: none;
+}
+
+/* =============================================
+   5. SLIDE BASE STYLES
+   ============================================= */
+.slide {
+    min-width: 100vw;
+    min-width: 100dvw;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    position: relative;
+    padding: clamp(var(--spacing-lg), 5vw, var(--spacing-2xl));
+    padding-bottom: calc(clamp(var(--spacing-lg), 5vw, var(--spacing-2xl)) + 60px);
+}
+
+.slide-content {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: var(--z-content);
+    animation: fadeIn var(--transition-slow) ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =============================================
+   6. TYPOGRAPHY
+   ============================================= */
+.group-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 3vw + 0.5rem, 2.5rem);
+    font-weight: 600;
+    letter-spacing: 0.5em;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-accent);
+    text-transform: uppercase;
+}
+
+.main-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw + 1rem, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: var(--spacing-xl);
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 4vw + 0.5rem, 3.5rem);
+    font-weight: 700;
+    margin-bottom: var(--spacing-xl);
+    color: var(--color-text);
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw + 0.5rem, 2.8rem);
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.highlight-text {
+    font-size: clamp(1rem, 2vw + 0.25rem, 1.6rem);
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-xl);
+    font-style: italic;
+}
+
+/* =============================================
+   7. EMOJI ROW
+   ============================================= */
+.emoji-row {
+    display: flex;
+    justify-content: center;
+    gap: clamp(var(--spacing-sm), 3vw, var(--spacing-lg));
+    font-size: clamp(2.5rem, 6vw + 1rem, 5rem);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* =============================================
+   8. LISTS
+   ============================================= */
+.bullet-list,
+.numbered-list {
+    text-align: left;
+    font-size: clamp(1rem, 2vw + 0.25rem, 1.5rem);
+    line-height: 1.8;
+    padding-left: var(--spacing-lg);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.bullet-list li,
+.numbered-list li {
+    margin-bottom: var(--spacing-sm);
+    position: relative;
+    padding-left: var(--spacing-xs);
+}
+
+.bullet-list li::marker {
+    color: var(--color-secondary);
+    font-size: 1.2em;
+}
+
+.numbered-list {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+}
+
+.numbered-list li {
+    counter-increment: step;
+    padding-left: calc(var(--spacing-2xl) + var(--spacing-sm));
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.numbered-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.large-bullets li {
+    font-size: clamp(1.1rem, 2.5vw + 0.25rem, 1.8rem);
+    margin-bottom: var(--spacing-lg);
+}
+
+.cta-list li {
+    font-size: clamp(1.2rem, 2.5vw + 0.25rem, 2rem);
+    margin-bottom: var(--spacing-md);
+}
+
+/* =============================================
+   9. TEAM LIST
+   ============================================= */
+.presenter-section {
+    margin-top: var(--spacing-lg);
+}
+
+.presented-by {
+    font-size: clamp(1rem, 1.5vw + 0.5rem, 1.2rem);
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+}
+
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: clamp(var(--spacing-lg), 5vw, var(--spacing-2xl));
+    flex-wrap: wrap;
+}
+
+.team-list {
+    list-style: none;
+    font-size: clamp(0.9rem, 1.5vw + 0.25rem, 1.3rem);
+    line-height: 2;
+}
+
+.team-left,
+.team-right {
+    text-align: left;
+}
+
+.team-list li {
+    padding: var(--spacing-xs) 0;
+    border-bottom: 1px solid rgba(144, 224, 239, 0.2);
+    white-space: nowrap;
+}
+
+.team-list li:last-child {
+    border-bottom: none;
+}
+
+/* =============================================
+   10. QUOTE
+   ============================================= */
+.quote {
+    font-size: clamp(1.25rem, 3vw + 0.5rem, 2.5rem);
+    font-style: italic;
+    color: var(--color-accent);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-left: 5px solid var(--color-secondary);
+    background: rgba(0, 180, 216, 0.1);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* =============================================
+   11. SPECIAL TITLES
+   ============================================= */
+.brand-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 7vw + 1rem, 6rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: var(--spacing-xl);
+    letter-spacing: 0.1em;
+}
+
+.question-text {
+    font-size: clamp(1.25rem, 2.5vw + 0.5rem, 2.5rem);
+    color: var(--color-text);
+}
+
+.thank-you {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 8vw + 1rem, 7rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-secondary), var(--color-primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: var(--spacing-xl);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* =============================================
+   12. SLIDE BACKGROUNDS
+   ============================================= */
+.slide-1 {
+    background: linear-gradient(135deg, #0a1628 0%, #0d3b66 50%, #0077b6 100%);
+}
+
+.slide-2 {
+    background: linear-gradient(180deg, #0a1628 0%, #1a365d 100%);
+}
+
+.slide-3 {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.slide-4 {
+    background: linear-gradient(180deg, #0d3b66 0%, #0077b6 100%);
+}
+
+.slide-5 {
+    background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 100%);
+}
+
+.slide-6 {
+    background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+}
+
+.slide-7 {
+    background: linear-gradient(180deg, #0a1628 0%, #0d3b66 100%);
+}
+
+.slide-8 {
+    background: linear-gradient(135deg, #1a365d 0%, #0077b6 100%);
+}
+
+.slide-9 {
+    background: linear-gradient(135deg, #0077b6 0%, #023e8a 100%);
+}
+
+.slide-10 {
+    background: linear-gradient(180deg, #0a1628 0%, #0d3b66 50%, #0077b6 100%);
+}
+
+.slide-11 {
+    background: linear-gradient(135deg, #0d3b66 0%, #00b4d8 100%);
+}
+
+.slide-12 {
+    background: linear-gradient(135deg, #0077b6 0%, #00b4d8 50%, #90e0ef 100%);
+}
+
+/* =============================================
+   13. NAVIGATION
+   ============================================= */
+.slide-nav {
+    position: fixed;
+    bottom: var(--spacing-sm);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: rgba(10, 22, 40, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius-full);
+    z-index: var(--z-navigation);
+    border: 1px solid rgba(144, 224, 239, 0.1);
+}
+
+.nav-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(144, 224, 239, 0.4);
+    border: 2px solid transparent;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.nav-dot:hover,
+.nav-dot:focus {
+    background: var(--color-secondary);
+    transform: scale(1.3);
+    border-color: var(--color-accent);
+}
+
+.slide-hint {
+    position: fixed;
+    top: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: rgba(10, 22, 40, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius-full);
+    font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+    color: var(--color-accent);
+    z-index: var(--z-navigation);
+    opacity: 0.9;
+}
+
+/* =============================================
+   14. SPLIT CONTENT LAYOUT
+   ============================================= */
+.split-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(var(--spacing-lg), 5vw, var(--spacing-2xl));
+    width: 100%;
+    max-width: 1200px;
+    text-align: left;
+}
+
+.split-content.reverse {
+    flex-direction: row-reverse;
+}
+
+.text-side {
+    flex: 1;
+    max-width: 550px;
+    min-width: 0;
+}
+
+.image-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 450px;
+    min-width: 0;
+}
+
+.slide-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg), var(--shadow-md);
+    transition: transform var(--transition-normal);
+    object-fit: cover;
+}
+
+.slide-image:hover {
+    transform: scale(1.02);
+}
+
+/* =============================================
+   15. VIDEO SLIDE
+   ============================================= */
+.slide-video {
+    background: linear-gradient(135deg, #0a1628 0%, #0d3b66 50%, #023e8a 100%);
+}
+
+.video-content {
+    max-width: 1000px;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg), var(--shadow-md);
+}
+
+.slide-video-player {
+    width: 100%;
+    height: auto;
+    max-height: 60vh;
+    display: block;
+    background: #000;
+    border-radius: var(--radius-lg);
+}
+
+.slide-video-player:focus {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* =============================================
+   16. DECORATIVE ELEMENTS
+   ============================================= */
+.slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(0, 180, 216, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(144, 224, 239, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.slide-1::after,
+.slide-12::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2300b4d8' fill-opacity='0.15' d='M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,149.3C672,149,768,203,864,208C960,213,1056,171,1152,149.3C1248,128,1344,128,1392,128L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+    background-size: cover;
+    pointer-events: none;
+}
+
+/* =============================================
+   17. RESPONSIVE - TABLETS (768px)
+   ============================================= */
+@media (max-width: 768px) {
+    .slide {
+        padding: var(--spacing-lg);
+        padding-bottom: calc(var(--spacing-lg) + 80px);
+    }
+    
+    .split-content,
+    .split-content.reverse {
+        flex-direction: column;
+        gap: var(--spacing-lg);
+        text-align: center;
+    }
+    
+    .text-side,
+    .image-side {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .text-side {
+        order: 1;
+    }
+    
+    .image-side {
+        order: 2;
+    }
+    
+    .slide-image {
+        max-width: 300px;
+    }
+    
+    .bullet-list,
+    .numbered-list {
+        padding-left: var(--spacing-md);
+    }
+    
+    .split-content .bullet-list {
+        text-align: left;
+        max-width: 100%;
+    }
+    
+    .numbered-list li {
+        padding-left: calc(var(--spacing-xl) + var(--spacing-xs));
+    }
+    
+    .numbered-list li::before {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+    }
+    
+    .slide-nav {
+        gap: var(--spacing-xs);
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+    
+    .nav-dot {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .quote {
+        padding: var(--spacing-md);
+        text-align: center;
+        border-left: none;
+        border-top: 4px solid var(--color-secondary);
+        border-radius: var(--radius-md);
+    }
+    
+    .team-grid {
+        gap: var(--spacing-lg);
+    }
+    
+    .group-title {
+        letter-spacing: 0.3em;
+    }
+    
+    /* Video responsive - tablet */
+    .video-container {
+        max-width: 100%;
+    }
+    
+    .slide-video-player {
+        max-height: 50vh;
+    }
+}
+
+/* =============================================
+   18. RESPONSIVE - MOBILE (480px)
+   ============================================= */
+@media (max-width: 480px) {
+    :root {
+        --spacing-lg: 1.5rem;
+        --spacing-xl: 2rem;
+    }
+    
+    .slide {
+        padding: var(--spacing-md);
+        padding-bottom: calc(var(--spacing-md) + 90px);
+    }
+    
+    .slide-image {
+        max-width: 240px;
+        border-radius: var(--radius-md);
+    }
+    
+    .split-content {
+        gap: var(--spacing-md);
+    }
+    
+    .team-grid {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .team-left,
+    .team-right {
+        text-align: center;
+    }
+    
+    .team-list li {
+        white-space: normal;
+    }
+    
+    .slide-nav {
+        gap: 5px;
+        padding: 8px 12px;
+        bottom: 12px;
+    }
+    
+    .nav-dot {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .slide-hint {
+        padding: 6px 12px;
+        top: 10px;
+    }
+    
+    .numbered-list li {
+        padding-left: calc(var(--spacing-xl));
+    }
+    
+    .numbered-list li::before {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+    
+    .group-title {
+        letter-spacing: 0.2em;
+    }
+    
+    .quote {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    /* Video responsive - mobile */
+    .slide-video-player {
+        max-height: 40vh;
+        border-radius: var(--radius-md);
+    }
+    
+    .video-container {
+        border-radius: var(--radius-md);
+    }
+}
+
+/* =============================================
+   19. RESPONSIVE - SMALL MOBILE (360px)
+   ============================================= */
+@media (max-width: 360px) {
+    .slide {
+        padding: var(--spacing-sm);
+        padding-bottom: calc(var(--spacing-sm) + 80px);
+    }
+    
+    .slide-image {
+        max-width: 200px;
+    }
+    
+    .nav-dot {
+        width: 7px;
+        height: 7px;
+    }
+    
+    .slide-nav {
+        gap: 4px;
+        padding: 6px 10px;
+    }
+    
+    .emoji-row {
+        gap: var(--spacing-xs);
+    }
+    
+    /* Video responsive - small mobile */
+    .slide-video-player {
+        max-height: 35vh;
+    }
+}
+
+/* =============================================
+   20. RESPONSIVE - LANDSCAPE MODE
+   ============================================= */
+@media (max-height: 500px) and (orientation: landscape) {
+    .slide {
+        padding: var(--spacing-sm) var(--spacing-lg);
+        padding-bottom: calc(var(--spacing-sm) + 60px);
+    }
+    
+    .split-content,
+    .split-content.reverse {
+        flex-direction: row;
+        gap: var(--spacing-lg);
+    }
+    
+    .slide-image {
+        max-width: 180px;
+    }
+    
+    .section-title {
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .bullet-list li,
+    .numbered-list li {
+        margin-bottom: var(--spacing-xs);
+        line-height: 1.5;
+    }
+    
+    .emoji-row {
+        font-size: 2rem;
+    }
+    
+    .slide-number {
+        margin-bottom: var(--spacing-xs);
+    }
+    
+    .slide-hint {
+        display: none;
+    }
+}
+
+/* =============================================
+   21. PRINT STYLES
+   ============================================= */
+@media print {
+    .presentation {
+        display: block;
+        height: auto;
+        overflow: visible;
+    }
+    
+    .slide {
+        min-width: 100%;
+        height: auto;
+        min-height: 100vh;
+        page-break-after: always;
+        page-break-inside: avoid;
+    }
+    
+    .slide-nav,
+    .slide-hint,
+    .skip-link {
+        display: none;
+    }
+    
+    .slide::before,
+    .slide::after {
+        display: none;
+    }
+}
+
+/* =============================================
+   22. REDUCED MOTION
+   ============================================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    html {
+        scroll-behavior: auto;
+    }
+    
+    .emoji-row,
+    .thank-you {
+        animation: none;
+    }
+}
