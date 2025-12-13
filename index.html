@@ -223,5 +223,91 @@
     <div class="slide-hint" aria-live="polite">
         <span>← Scroll or click dots to navigate →</span>
     </div>
+
+    <!-- Active Slide Tracking Script -->
+    <script>
+        (function() {
+            const presentation = document.querySelector('.presentation');
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.nav-dot');
+            
+            // Function to check if mobile (vertical scroll) or desktop (horizontal scroll)
+            function isMobile() {
+                return window.innerWidth <= 768;
+            }
+            
+            // Function to get the scroll container based on screen size
+            function getScrollContainer() {
+                return isMobile() ? window : presentation;
+            }
+            
+            // Function to update active dot
+            function updateActiveDot() {
+                let currentSlide = 0;
+                
+                if (isMobile()) {
+                    // Vertical scroll - use window scroll position
+                    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                    const viewportHeight = window.innerHeight;
+                    
+                    slides.forEach((slide, index) => {
+                        const rect = slide.getBoundingClientRect();
+                        const slideTop = rect.top + scrollTop;
+                        const slideHeight = rect.height;
+                        const slideCenter = slideTop + slideHeight / 2;
+                        const viewportCenter = scrollTop + viewportHeight / 2;
+                        
+                        if (Math.abs(slideCenter - viewportCenter) < slideHeight / 2) {
+                            currentSlide = index;
+                        }
+                    });
+                } else {
+                    // Horizontal scroll - use presentation scroll position
+                    const scrollLeft = presentation.scrollLeft;
+                    const viewportWidth = presentation.clientWidth;
+                    
+                    slides.forEach((slide, index) => {
+                        const slideLeft = slide.offsetLeft;
+                        const slideWidth = slide.offsetWidth;
+                        const slideCenter = slideLeft + slideWidth / 2;
+                        const viewportCenter = scrollLeft + viewportWidth / 2;
+                        
+                        if (Math.abs(slideCenter - viewportCenter) < slideWidth / 2) {
+                            currentSlide = index;
+                        }
+                    });
+                }
+                
+                // Update dots
+                dots.forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Listen for scroll events on both containers
+            presentation.addEventListener('scroll', updateActiveDot, { passive: true });
+            window.addEventListener('scroll', updateActiveDot, { passive: true });
+            
+            // Listen for resize to recalculate
+            window.addEventListener('resize', updateActiveDot, { passive: true });
+            
+            // Handle dot clicks
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    setTimeout(updateActiveDot, 100);
+                });
+            });
+            
+            // Initialize on load
+            updateActiveDot();
+            
+            // Also update after a short delay to handle initial render
+            setTimeout(updateActiveDot, 100);
+        })();
+    </script>
 </body>
 </html>
